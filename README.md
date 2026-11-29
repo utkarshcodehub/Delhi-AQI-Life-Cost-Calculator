@@ -39,11 +39,18 @@ Not another "AQI is bad" dashboard. A personal cost calculator.
 ## How to Run Locally
 
 ```bash
-git clone https://github.com/yourusername/21-day-build-challenge
-cd day-05-delhi-aqi
+git clone https://github.com/utkarshcodehub/Delhi-AQI-Life-Cost-Calculator
+cd Delhi-AQI-Life-Cost-Calculator
 pip install -r requirements.txt
+mkdir -p .streamlit
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml
+# Set WAQI_TOKEN in .streamlit/secrets.toml using a newly issued token.
 streamlit run app.py
 ```
+
+Never commit `.streamlit/secrets.toml` or `secrets.toml`. If a token was
+previously committed, revoke it with WAQI and replace it in deployment secrets;
+removing a file does not erase it from Git history.
 
 ---
 
